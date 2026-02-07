@@ -1,0 +1,39 @@
+{
+    "name": "truthanb/laravel-ai-skills",
+    "description": "Agent Skills (agentskills.io) support for Laravel AI",
+    "keywords": ["laravel", "ai", "agent", "skills", "agentskills"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Benjamin Truthan"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laravel/ai": "^0.1",
+        "symfony/yaml": "^7.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Truthanb\\LaravelAiSkills\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Truthanb\\LaravelAiSkills\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Truthanb\\LaravelAiSkills\\LaravelAiSkillsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
