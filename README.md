@@ -12,8 +12,6 @@ composer require truthanb/laravel-ai-skills
 
 This package supports stable `laravel/ai` releases from `0.2` through `0.6`.
 
-The CI matrix also checks the current `0.x-dev` trunk branch separately so compatibility drift is caught early without requiring a dev dependency in published installs.
-
 ## Quick Start
 
 ### 1. Create a Skill Directory
