@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dependency-set: lowest-stable
+            install-command: composer update --prefer-lowest --prefer-stable --no-interaction --prefer-dist
+          - dependency-set: latest-stable
+            install-command: composer update "laravel/ai:^0.6" prism-php/prism --with-all-dependencies --no-interaction --prefer-dist
+          - dependency-set: trunk
+            install-command: composer require --no-update --no-interaction "laravel/ai:0.x-dev@dev" "prism-php/prism:^0.100" && composer update laravel/ai prism-php/prism --with-all-dependencies --no-interaction --prefer-dist
+
+    name: PHP 8.4 - ${{ matrix.dependency-set }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish
+
+      - name: Install dependencies
+        run: ${{ matrix.install-command }}
+
+      - name: Run tests
+        run: vendor/bin/phpunit

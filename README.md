@@ -8,6 +8,12 @@ Agent Skills ([agentskills.io](https://agentskills.io)) support for [Laravel AI]
 composer require truthanb/laravel-ai-skills
 ```
 
+## Compatibility
+
+This package supports stable `laravel/ai` releases from `0.2` through `0.6`.
+
+The CI matrix also checks the current `0.x-dev` trunk branch separately so compatibility drift is caught early without requiring a dev dependency in published installs.
+
 ## Quick Start
 
 ### 1. Create a Skill Directory
@@ -71,8 +77,8 @@ class SupportAgent implements Agent, HasTools
 By default, skills are loaded from `resources/skills/` — following Laravel conventions. You can [publish the config](#configuration) to customize the path. The agent automatically gets:
 
 - **Skill descriptions** injected into its system prompt (via `skillPrompt()`)
-- **`activate_skill`** tool to load full skill instructions on demand
-- **`read_skill_resource`** tool to read scripts, references, and assets from a skill
+- A skill activation tool to load full skill instructions on demand
+- A skill resource reader tool to read scripts, references, and assets from a skill
 
 ### Configuration
 
