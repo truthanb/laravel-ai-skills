@@ -12,12 +12,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - dependency-set: lowest-stable
-            install-command: composer update --prefer-lowest --prefer-stable --no-interaction --prefer-dist
-          - dependency-set: latest-stable
-            install-command: composer require --no-update --no-interaction "laravel/ai:^0.6" "prism-php/prism:^0.100" && composer update --with-all-dependencies --no-interaction --prefer-dist
+          - dependency-set: laravel-ai-0.2
+            install-command: >
+              composer require --no-update --no-interaction
+              "laravel/ai:^0.2" "prism-php/prism:^0.99" &&
+              composer update --with-all-dependencies --no-interaction --prefer-dist
+          - dependency-set: laravel-ai-0.6
+            install-command: >
+              composer require --no-update --no-interaction
+              "laravel/ai:^0.6" "prism-php/prism:^0.100" &&
+              composer update --with-all-dependencies --no-interaction --prefer-dist
+          - dependency-set: laravel-ai-0.10
+            install-command: >
+              composer require --no-update --no-interaction
+              "laravel/ai:^0.10" &&
+              composer update --with-all-dependencies --no-interaction --prefer-dist
           - dependency-set: trunk
-            install-command: composer require --no-update --no-interaction "laravel/ai:0.x-dev@dev" "prism-php/prism:^0.100" && composer update --with-all-dependencies --no-interaction --prefer-dist
+            install-command: >
+              composer require --no-update --no-interaction
+              "laravel/ai:0.x-dev@dev" &&
+              composer update --with-all-dependencies --no-interaction --prefer-dist
 
     name: PHP 8.4 - ${{ matrix.dependency-set }}
 

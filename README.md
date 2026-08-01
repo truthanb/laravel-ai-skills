@@ -10,7 +10,11 @@ composer require truthanb/laravel-ai-skills
 
 ## Compatibility
 
-This package supports stable `laravel/ai` releases from `0.2` through `0.6`.
+| Package | Supported `laravel/ai` |
+| --- | --- |
+| `^1.0` | `0.2` – `0.10` |
+
+This package follows its own semver. Version `1.0` marks a stable public API (`HasSkills`, skill tools, filesystem/`SKILL.md` loading) while remaining a community companion — Laravel AI still has no first-party Agent Skills runtime.
 
 ## Quick Start
 
