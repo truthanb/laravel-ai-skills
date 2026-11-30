@@ -3,6 +3,7 @@
     "description": "Agent Skills (agentskills.io) support for Laravel AI",
     "keywords": ["laravel", "ai", "agent", "skills", "agentskills"],
     "license": "MIT",
+    "abandoned": "laravel/ai",
     "authors": [
         {
             "name": "Benjamin Truthan"

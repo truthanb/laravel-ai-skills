@@ -1,5 +1,7 @@
 # Laravel AI Skills
 
+> **This package is deprecated.** Laravel AI now includes first-party support for Agent Skills. Use [`laravel/ai`](https://github.com/laravel/ai) instead. This package no longer receives updates.
+
 Agent Skills ([agentskills.io](https://agentskills.io)) support for [Laravel AI](https://github.com/laravel/ai). Load, register, and wire skill-based instructions and tools into your AI agents.
 
 ## Installation
